@@ -1,0 +1,14 @@
+{
+"type": "FeatureCollection",
+"name": "sfax_roads_synthetic",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Route synthétique R4", "type": "primaire" }, "geometry": { "type": "LineString", "coordinates": [ [ 10.774775225915217, 34.725169268384924 ], [ 10.704966562111238, 34.699492953999687 ] ] } },
+{ "type": "Feature", "properties": { "name": "Route synthétique R3", "type": "primaire" }, "geometry": { "type": "LineString", "coordinates": [ [ 10.774775225915217, 34.725169268384924 ], [ 10.69973917538055, 34.737199463707306 ] ] } },
+{ "type": "Feature", "properties": { "name": "Route synthétique R6", "type": "secondaire" }, "geometry": { "type": "LineString", "coordinates": [ [ 10.774775225915217, 34.725169268384924 ], [ 10.813236635281207, 34.73608218154007 ] ] } },
+{ "type": "Feature", "properties": { "name": "Route synthétique R7", "type": "secondaire" }, "geometry": { "type": "LineString", "coordinates": [ [ 10.682342631932192, 34.744514125406667 ], [ 10.807820472985345, 34.738207593308282 ] ] } },
+{ "type": "Feature", "properties": { "name": "Route synthétique R2", "type": "primaire" }, "geometry": { "type": "LineString", "coordinates": [ [ 10.774775225915217, 34.725169268384924 ], [ 10.721663313240665, 34.770560479934083 ] ] } },
+{ "type": "Feature", "properties": { "name": "Route synthétique R5", "type": "secondaire" }, "geometry": { "type": "LineString", "coordinates": [ [ 10.774775225915217, 34.725169268384924 ], [ 10.814179261916163, 34.779246550462034 ] ] } },
+{ "type": "Feature", "properties": { "name": "Route synthétique R1", "type": "primaire" }, "geometry": { "type": "LineString", "coordinates": [ [ 10.774775225915217, 34.725169268384924 ], [ 10.76282553809067, 34.787498062836576 ] ] } }
+]
+}

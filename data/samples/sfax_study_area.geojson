@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "sfax_study_area",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Zone d'étude démo — Sfax (synthétique)" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 10.796121784491598, 34.702315569205609 ], [ 10.79787889595759, 34.783435945790735 ], [ 10.694091451991348, 34.784925030615049 ], [ 10.692435652846127, 34.70380018512094 ], [ 10.796121784491598, 34.702315569205609 ] ] ] } }
+]
+}

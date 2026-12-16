@@ -1,0 +1,136 @@
+[
+  {
+    "file": "sfax_study_area.geojson",
+    "name": "Zone d'étude démo (Sfax)",
+    "role": "boundary",
+    "crs": "EPSG:4326",
+    "extent": [
+      10.69244,
+      34.70232,
+      10.79788,
+      34.78493
+    ],
+    "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
+    "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
+    "created": "2026-12-16",
+    "limits": "Ne décrit pas le terrain réel de Sfax ; démonstration uniquement.",
+    "synthetic": true
+  },
+  {
+    "file": "sfax_roads_synthetic.geojson",
+    "name": "Routes (synthétiques)",
+    "role": "roads",
+    "crs": "EPSG:4326",
+    "extent": [
+      10.67033,
+      34.68855,
+      10.81456,
+      34.79875
+    ],
+    "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
+    "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
+    "created": "2026-12-16",
+    "limits": "Ne décrit pas le terrain réel de Sfax ; démonstration uniquement.",
+    "synthetic": true
+  },
+  {
+    "file": "sfax_buildings_synthetic.geojson",
+    "name": "Bâtiments (synthétiques)",
+    "role": "buildings",
+    "crs": "EPSG:4326",
+    "extent": [
+      10.67033,
+      34.68855,
+      10.81456,
+      34.79875
+    ],
+    "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
+    "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
+    "created": "2026-12-16",
+    "limits": "Ne décrit pas le terrain réel de Sfax ; démonstration uniquement.",
+    "synthetic": true
+  },
+  {
+    "file": "sfax_wadi_synthetic.geojson",
+    "name": "Oued (synthétique)",
+    "role": "water",
+    "crs": "EPSG:4326",
+    "extent": [
+      10.67033,
+      34.68855,
+      10.81456,
+      34.79875
+    ],
+    "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
+    "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
+    "created": "2026-12-16",
+    "limits": "Ne décrit pas le terrain réel de Sfax ; démonstration uniquement.",
+    "synthetic": true
+  },
+  {
+    "file": "sfax_dem_synthetic.tif",
+    "name": "MNT (synthétique, 30 m)",
+    "role": "dem",
+    "crs": "EPSG:32632",
+    "resolution_m": 30,
+    "extent": [
+      10.67033,
+      34.68855,
+      10.81456,
+      34.79875
+    ],
+    "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
+    "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
+    "created": "2026-12-16",
+    "limits": "Ne décrit pas le terrain réel de Sfax ; démonstration uniquement.",
+    "synthetic": true
+  },
+  {
+    "file": "sfax_s2like_2024-03-15.tif",
+    "name": "Image type Sentinel-2 2024-03-15 (synthétique)",
+    "role": "satellite",
+    "crs": "EPSG:32632",
+    "resolution_m": 20,
+    "date": "2024-03-15",
+    "bands": {
+      "red": 1,
+      "nir": 2
+    },
+    "scale": 0.0001,
+    "extent": [
+      10.67033,
+      34.68855,
+      10.81456,
+      34.79875
+    ],
+    "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
+    "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
+    "created": "2026-12-16",
+    "limits": "Ne décrit pas le terrain réel de Sfax ; démonstration uniquement.",
+    "synthetic": true
+  },
+  {
+    "file": "sfax_s2like_2025-03-15.tif",
+    "name": "Image type Sentinel-2 2025-03-15 (synthétique)",
+    "role": "satellite",
+    "crs": "EPSG:32632",
+    "resolution_m": 20,
+    "date": "2025-03-15",
+    "bands": {
+      "red": 1,
+      "nir": 2
+    },
+    "scale": 0.0001,
+    "extent": [
+      10.67033,
+      34.68855,
+      10.81456,
+      34.79875
+    ],
+    "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
+    "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
+    "created": "2026-12-16",
+    "limits": "Ne décrit pas le terrain réel de Sfax ; démonstration uniquement.",
+    "synthetic": true
+  }
+]
