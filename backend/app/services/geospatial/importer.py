@@ -27,7 +27,11 @@ from shapely.geometry import box
 
 from app.core.config import get_settings
 from app.services.geospatial.crs import WGS84
-from app.services.geospatial.vector import GeoToolError, to_feature_collection, validate_geometries
+from app.services.geospatial.vector import (
+    GeoToolError,
+    to_feature_collection,
+    validate_geometries,
+)
 
 VECTOR_EXT = {".geojson", ".json", ".gpkg", ".zip"}
 RASTER_EXT = {".tif", ".tiff"}

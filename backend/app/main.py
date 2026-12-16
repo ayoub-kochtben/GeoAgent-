@@ -14,7 +14,16 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import analysis, assistant, auth, layers, projects, reports, satellite, system
+from app.api import (
+    analysis,
+    assistant,
+    auth,
+    layers,
+    projects,
+    reports,
+    satellite,
+    system,
+)
 from app.core.config import get_settings
 from app.core.migrate import bootstrap_admin, upgrade_database
 
@@ -80,6 +89,11 @@ def create_app() -> FastAPI:
                   for e in exc.errors()]
         return JSONResponse({"detail": errors[0]["message"] if errors else "Requête invalide.", "errors": errors},
                             status_code=422)
+
+    @app.get("/", include_in_schema=False)
+    def root() -> dict[str, str]:
+        return {"name": "GeoAgent AI API", "docs": f"{settings.api_prefix}/docs",
+                "health": f"{settings.api_prefix}/health"}
 
     for r in (auth, projects, layers, analysis, assistant, reports, satellite, system):
         app.include_router(r.router, prefix=settings.api_prefix)

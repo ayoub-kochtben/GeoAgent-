@@ -4,7 +4,14 @@ from fastapi import APIRouter, HTTPException, Request, status
 
 from app.core.config import get_settings
 from app.core.security import (
-    CurrentUser, DbSession, audit, client_ip, create_access_token, hash_password, login_limiter, verify_password,
+    CurrentUser,
+    DbSession,
+    audit,
+    client_ip,
+    create_access_token,
+    hash_password,
+    login_limiter,
+    verify_password,
 )
 from app.models import User
 from app.schemas.api import LoginIn, RegisterIn, TokenOut, UserOut

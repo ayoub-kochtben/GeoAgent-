@@ -18,7 +18,13 @@ from shapely.geometry import box
 from sqlalchemy.orm import Session
 
 from app.models import DataLayer, Project
-from app.schemas.analysis import ChangeParams, FloodParams, NdviParams, TerrainParams, VectorParams
+from app.schemas.analysis import (
+    ChangeParams,
+    FloodParams,
+    NdviParams,
+    TerrainParams,
+    VectorParams,
+)
 from app.services import layers as layer_svc
 from app.services.geospatial import flood, vector
 from app.services.geospatial.vector import GeoToolError

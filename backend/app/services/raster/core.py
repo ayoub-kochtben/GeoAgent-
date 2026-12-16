@@ -16,7 +16,12 @@ import rasterio.windows
 from rasterio.crs import CRS
 from rasterio.features import geometry_mask
 from rasterio.transform import Affine, array_bounds
-from rasterio.warp import Resampling, calculate_default_transform, reproject, transform_geom
+from rasterio.warp import (
+    Resampling,
+    calculate_default_transform,
+    reproject,
+    transform_geom,
+)
 from shapely.geometry import mapping
 from shapely.geometry.base import BaseGeometry
 

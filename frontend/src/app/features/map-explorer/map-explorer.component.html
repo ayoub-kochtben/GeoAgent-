@@ -1,0 +1,133 @@
+<div class="explorer" [class.no-chat]="!chatOpen()">
+  <aside class="panel">
+    @if (!ctx.active()) {
+      <app-state kind="empty" title="Aucun projet" text="Créez un projet ou chargez la démonstration pour commencer.">
+        <a class="btn primary sm" routerLink="/projects">Mes projets</a>
+      </app-state>
+    } @else {
+      @let p = ctx.active()!;
+      <div class="zone card-lite">
+        <div class="row between">
+          <strong>Zone d'étude</strong>
+          @if (p.study_area_km2 !== null) { <span class="chip">{{ p.study_area_km2 | number: '1.2-2' }} km²</span> }
+        </div>
+        @if (!p.study_area) {
+          <p class="muted">Dessinez un rectangle ou un polygone avec les outils à gauche de la carte, ou importez un GeoJSON.</p>
+        } @else {
+          <p class="muted">Modifiez-la avec l'outil d'édition ; supprimez-la avec la gomme.</p>
+        }
+        <div class="row">
+          <label class="btn ghost sm file">Importer (GeoJSON)<input type="file" accept=".geojson,.json" (change)="importZone($event)" hidden /></label>
+          @if (p.study_area) {
+            <button class="btn ghost sm" (click)="exportZone()">Exporter</button>
+            <button class="btn ghost sm" (click)="map()?.fitToZone()">Centrer</button>
+          }
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" [class.on]="tab() === 'layers'" (click)="tab.set('layers')">Couches ({{ ctx.layers().length }})</button>
+        <button role="tab" [class.on]="tab() === 'analysis'" (click)="openAnalysis()">Analyses vectorielles</button>
+      </div>
+
+      @if (tab() === 'layers') {
+        <button class="btn primary sm full" (click)="uploadOpen.set(true)">+ Importer une couche</button>
+        @if (!ctx.layers().length) {
+          <app-state kind="empty" title="Aucune couche" text="Importez un GeoJSON, GeoPackage, Shapefile ZIP ou GeoTIFF." />
+        }
+        <ul class="layers">
+          @for (l of orderedLayers(); track l.id; let first = $first; let last = $last) {
+            <li [class.result]="l.role === 'result'">
+              <label class="check vis">
+                <input type="checkbox" [checked]="ctx.visible().has(l.id)" (change)="ctx.toggle(l.id)" />
+                <span class="lname" [title]="l.name">{{ l.name }}</span>
+              </label>
+              <div class="lmeta">
+                <span class="chip">{{ roleLabels[l.role] }}</span>
+                <span class="chip">{{ l.layer_type === 'vector' ? 'vecteur' : 'raster' }}</span>
+                @if (l.feature_count !== null) { <span class="muted">{{ l.feature_count }} ent.</span> }
+                @if (l.source_metadata['synthetic']) { <span class="chip synth">synthétique</span> }
+              </div>
+              <div class="lactions">
+                <button class="icon" title="Monter" (click)="move(l, -1)" [disabled]="first" aria-label="Monter">▲</button>
+                <button class="icon" title="Descendre" (click)="move(l, 1)" [disabled]="last" aria-label="Descendre">▼</button>
+                <button class="icon" title="Zoomer" (click)="zoomTo(l)" aria-label="Zoomer">⌖</button>
+                <button class="icon" title="Télécharger" (click)="download(l, 'native')" aria-label="Télécharger">⤓</button>
+                @if (l.layer_type === 'vector') {
+                  <button class="icon txt" title="Exporter en GeoPackage" (click)="download(l, 'gpkg')">gpkg</button>
+                }
+                <button class="icon danger" title="Supprimer" (click)="remove(l)" aria-label="Supprimer">✕</button>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <form class="form" (ngSubmit)="runVector()">
+          <label>Opération
+            <select [(ngModel)]="op" name="op">
+              @for (o of ops; track o.value) { <option [value]="o.value">{{ o.label }}</option> }
+            </select>
+          </label>
+          @if (needs('layer')) {
+            <label>Couche
+              <select [(ngModel)]="layerId" name="layer" required>
+                <option value="">— choisir —</option>
+                @for (l of vectorLayers(); track l.id) { <option [value]="l.id">{{ l.name }}</option> }
+              </select>
+            </label>
+          }
+          @if (needs('other')) {
+            <label>Seconde couche (référence)
+              <select [(ngModel)]="otherId" name="other" required>
+                <option value="">— choisir —</option>
+                @for (l of vectorLayers(); track l.id) { <option [value]="l.id">{{ l.name }}</option> }
+              </select>
+            </label>
+          }
+          @if (needs('distance')) {
+            <label>Distance (m) <input type="number" min="1" max="50000" [(ngModel)]="distance" name="distance" /></label>
+          }
+          @if (op === 'validate') { <label class="check"><input type="checkbox" [(ngModel)]="repair" name="repair" /> Réparer (make_valid)</label> }
+          <button class="btn primary" [disabled]="(needs('layer') && !layerId) || (needs('other') && !otherId)">Lancer</button>
+          <p class="muted">Mesures calculées dans le CRS UTM local (jamais en degrés).</p>
+        </form>
+        @if (currentRun(); as r) { <app-run-card [run]="r" (cancel)="cancel($event)" /> }
+        <h3 class="mt">Historique</h3>
+        @for (r of runs(); track r.id) {
+          <button class="hist" (click)="currentRun.set(r); ctx.show(r.output_layer_ids)">
+            <span class="badge" [class]="r.status">{{ r.status }}</span>
+            <span class="htitle">{{ r.title }}</span>
+            <span class="muted">{{ r.created_at | date: 'dd/MM HH:mm' }}</span>
+          </button>
+        } @empty { <p class="muted">Aucune analyse.</p> }
+      }
+    }
+  </aside>
+
+  <section class="mapzone">
+    <form class="search" (ngSubmit)="doSearch()">
+      <input [(ngModel)]="search" name="q" placeholder="Rechercher un lieu ou « lat, lon »" aria-label="Rechercher un lieu" />
+      <button class="btn sm primary">Aller</button>
+      @if (searchResults().length > 1) {
+        <ul class="results">
+          @for (r of searchResults(); track $index) { <li><button type="button" (click)="goTo(r)">{{ r.label }}</button></li> }
+        </ul>
+      }
+      @if (searchMsg()) { <div class="smsg">{{ searchMsg() }}</div> }
+    </form>
+    <app-geo-map [zone]="ctx.active()?.study_area ?? null" [layers]="ctx.layers()" [visibleIds]="ctx.visible()"
+      [order]="orderedLayers().map(l => l.id)" [editable]="true" (zoneChange)="onZoneChange($event)" />
+    <button class="chat-toggle btn sm" (click)="toggleChat()">{{ chatOpen() ? 'Masquer l’assistant' : '✦ Assistant' }}</button>
+  </section>
+
+  @if (chatOpen()) {
+    <aside class="chatpanel">
+      <h2>✦ GeoAgent</h2>
+      <app-chat (showLayers)="showLayers($event)" />
+    </aside>
+  }
+</div>
+
+@if (uploadOpen() && ctx.activeId()) {
+  <app-upload-dialog [projectId]="ctx.activeId()!" (close)="uploadOpen.set(false)" (uploaded)="onUploaded($event)" />
+}

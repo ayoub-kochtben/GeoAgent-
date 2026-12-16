@@ -14,7 +14,15 @@ from app.api.serializers import project_out, run_out
 from app.core.config import get_settings
 from app.core.db import get_engine
 from app.core.security import AdminUser, CurrentUser, DbSession, audit
-from app.models import AgentConversation, AnalysisRun, AuditLog, DataLayer, Project, Report, User
+from app.models import (
+    AgentConversation,
+    AnalysisRun,
+    AuditLog,
+    DataLayer,
+    Project,
+    Report,
+    User,
+)
 from app.schemas.api import AdminUserPatch, ProjectOut, UserOut
 from app.services.demo import create_demo_project
 from app.services.geospatial.vector import GeoToolError
@@ -39,8 +47,9 @@ def _llm_status() -> dict[str, Any]:
     if llm is None:
         return {"ok": True, "provider": "none", "mode": "règles (sans LLM)"}
     reachable = llm.ping() if isinstance(llm, OpenAICompatibleProvider) else True
-    return {"ok": reachable, "provider": llm.name, "model": llm.model,
-            "mode": "LLM" if reachable else "règles (LLM injoignable)"}
+    planning = get_settings().llm_planning_mode
+    mode = ("LLM + règles" if planning == "fallback" else "LLM") if reachable else "règles (LLM injoignable)"
+    return {"ok": reachable, "provider": llm.name, "model": llm.model, "planning_mode": planning, "mode": mode}
 
 
 @router.get("/health")

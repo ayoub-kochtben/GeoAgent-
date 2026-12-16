@@ -7,7 +7,14 @@ from sqlalchemy import func
 from app.api.serializers import project_out
 from app.core.security import CurrentUser, DbSession, audit, get_owned_project
 from app.models import Project
-from app.schemas.api import Page, ProjectIn, ProjectOut, ProjectPatch, geometry_from_geojson, geom_to_geojson
+from app.schemas.api import (
+    Page,
+    ProjectIn,
+    ProjectOut,
+    ProjectPatch,
+    geom_to_geojson,
+    geometry_from_geojson,
+)
 from app.services import storage
 
 router = APIRouter(prefix="/projects", tags=["projects"])

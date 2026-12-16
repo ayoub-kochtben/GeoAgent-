@@ -6,6 +6,7 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape
 
 import matplotlib
 from reportlab.lib import colors
@@ -15,9 +16,16 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import (
+    Image,
+    PageBreak,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 from sqlalchemy.orm import Session
-from xml.sax.saxutils import escape
 
 from app.models import AnalysisRun, DataLayer, Project, Report
 from app.services.analysis import summaries
@@ -71,11 +79,14 @@ def _table(rows: list[list[Any]], st: dict[str, ParagraphStyle], widths: list[fl
     return t
 
 
-def _flatten_params(params: dict[str, Any]) -> list[list[str]]:
+def _flatten_params(db: Session, params: dict[str, Any]) -> list[list[str]]:
     rows = []
     for k, v in params.items():
         if v is None:
             continue
+        if k.endswith("layer_id") or k in {"layer_a_id", "layer_b_id"}:
+            layer = db.get(DataLayer, v)
+            v = f"{layer.name} ({v[:8]})" if layer else v
         rows.append([k, str(v)])
     return rows
 
@@ -157,7 +168,7 @@ def build_report(db: Session, report: Report, project: Project, run: AnalysisRun
             story.append(_p(f"Mesures en CRS projeté {r['metric_crs']}"
                             + (f", résolution {r['resolution_m'][0]:.1f} m." if r.get("resolution_m") else "."),
                             st["body"]))
-        params = _flatten_params(run.parameters)
+        params = _flatten_params(db, run.parameters)
         if r.get("weights_effective"):
             params.append(["pondérations effectives", str(r["weights_effective"])])
             params.append(["statut des pondérations", r.get("weights_status", "")])

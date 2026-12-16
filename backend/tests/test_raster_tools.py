@@ -122,3 +122,13 @@ def test_flood_refuses_without_valid_dem() -> None:
     g = rc.Grid(np.full((1, 4, 4), np.nan), from_origin(600_000, 3_840_000, 30, 30), UTM)
     with pytest.raises(GeoToolError):
         flood.compute(g, None)
+
+
+def test_continuous_legend_ends_are_distinct() -> None:
+    from types import SimpleNamespace
+
+    from app.services.reports.render import colorize
+
+    layer = SimpleNamespace(source_metadata={"palette": "ndvi"}, role="result")
+    _, legend = colorize(layer, np.linspace(-0.2, 0.9, 100).reshape(10, 10))  # type: ignore[arg-type]
+    assert len(legend) == 5 and legend[0]["color"] != legend[-1]["color"]

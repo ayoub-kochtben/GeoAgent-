@@ -66,6 +66,8 @@ def colorize(layer: DataLayer, values: np.ndarray) -> tuple[np.ndarray, list[dic
         rgba = cmap(norm(np.nan_to_num(values, nan=0)))
         rgba[(~np.isfinite(values)) | (values == 0), 3] = 0
         rgba[np.isfinite(values) & (values > 0), 3] = 0.75
+        if palette == "change":  # « stable » discret pour laisser voir le fond de carte
+            rgba[values == 2, 3] = 0.12
         return (rgba * 255).astype("uint8"), legend
     if palette == "satellite" and values.ndim == 3:
         band = values[min(1, values.shape[0] - 1)]
@@ -83,7 +85,7 @@ def colorize(layer: DataLayer, values: np.ndarray) -> tuple[np.ndarray, list[dic
     rgba = cmap(np.clip((values - lo) / span, 0, 1))
     rgba[~np.isfinite(values), 3] = 0
     rgba[np.isfinite(values), 3] = 0.8
-    legend = [{"color": matplotlib.colors.to_hex(cmap(x)), "label": f"{lo + x * span:.2f}"} for x in (0, 0.5, 1)]
+    legend = [{"color": matplotlib.colors.to_hex(cmap(x)), "label": f"{lo + x * span:.2f}"} for x in (0.0, 0.25, 0.5, 0.75, 1.0)]
     return (rgba * 255).astype("uint8"), legend
 
 

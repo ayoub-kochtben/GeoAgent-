@@ -25,7 +25,7 @@ CREATED = date(2026, 12, 16).isoformat()
 LICENSE = "CC0 1.0 — données synthétiques générées par GeoAgent AI"
 
 # Emprise UTM 32N (m) couvrant ≈ 10,68–10,82 °E × 34,69–34,80 °N
-X0, Y0 = 653_000.0, 3_852_000.0   # coin haut-gauche
+X0, Y0 = 649_500.0, 3_856_000.0   # coin haut-gauche
 WIDTH_M, HEIGHT_M = 13_000.0, 12_000.0
 
 

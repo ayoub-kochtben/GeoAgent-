@@ -5,10 +5,10 @@
     "role": "boundary",
     "crs": "EPSG:4326",
     "extent": [
-      10.69244,
-      34.70232,
-      10.79788,
-      34.78493
+      10.65495,
+      34.73893,
+      10.76041,
+      34.82151
     ],
     "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
     "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
@@ -22,10 +22,10 @@
     "role": "roads",
     "crs": "EPSG:4326",
     "extent": [
-      10.67033,
-      34.68855,
-      10.81456,
-      34.79875
+      10.63285,
+      34.72517,
+      10.77709,
+      34.83532
     ],
     "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
     "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
@@ -39,10 +39,10 @@
     "role": "buildings",
     "crs": "EPSG:4326",
     "extent": [
-      10.67033,
-      34.68855,
-      10.81456,
-      34.79875
+      10.63285,
+      34.72517,
+      10.77709,
+      34.83532
     ],
     "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
     "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
@@ -56,10 +56,10 @@
     "role": "water",
     "crs": "EPSG:4326",
     "extent": [
-      10.67033,
-      34.68855,
-      10.81456,
-      34.79875
+      10.63285,
+      34.72517,
+      10.77709,
+      34.83532
     ],
     "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
     "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
@@ -74,10 +74,10 @@
     "crs": "EPSG:32632",
     "resolution_m": 30,
     "extent": [
-      10.67033,
-      34.68855,
-      10.81456,
-      34.79875
+      10.63285,
+      34.72517,
+      10.77709,
+      34.83532
     ],
     "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
     "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
@@ -98,10 +98,10 @@
     },
     "scale": 0.0001,
     "extent": [
-      10.67033,
-      34.68855,
-      10.81456,
-      34.79875
+      10.63285,
+      34.72517,
+      10.77709,
+      34.83532
     ],
     "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
     "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",
@@ -122,10 +122,10 @@
     },
     "scale": 0.0001,
     "extent": [
-      10.67033,
-      34.68855,
-      10.81456,
-      34.79875
+      10.63285,
+      34.72517,
+      10.77709,
+      34.83532
     ],
     "source": "Synthétique — généré par backend/scripts/generate_demo_data.py",
     "license": "CC0 1.0 — données synthétiques générées par GeoAgent AI",

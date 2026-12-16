@@ -8,9 +8,10 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -23,7 +24,7 @@ class Settings(BaseSettings):
     # --- Application
     app_env: str = Field(default="development", description="development | test | production")
     api_prefix: str = "/api/v1"
-    cors_origins: list[str] = ["http://localhost:4200"]
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:4200"]
 
     # --- Base de données (PostGIS en Docker, SQLite en repli local / tests)
     database_url: str = f"sqlite:///{(REPO_ROOT / 'data' / 'geoagent.db').as_posix()}"

@@ -7,7 +7,13 @@ from fastapi.responses import FileResponse, JSONResponse
 
 from app.api.serializers import layer_out
 from app.core.config import get_settings
-from app.core.security import CurrentUser, DbSession, audit, get_owned_layer, get_owned_project
+from app.core.security import (
+    CurrentUser,
+    DbSession,
+    audit,
+    get_owned_layer,
+    get_owned_project,
+)
 from app.models import DataLayer
 from app.schemas.api import LayerOut, LayerPatch
 from app.services import layers as layer_svc

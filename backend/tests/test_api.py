@@ -222,3 +222,13 @@ def test_storage_path_traversal_guard() -> None:
         storage.resolve("../../etc/passwd")
     with pytest.raises(storage.StorageError):
         storage.new_key("uploads", "../x", "tif")
+
+
+def test_settings_parse_env_strings(monkeypatch) -> None:
+    from app.core.config import Settings
+
+    monkeypatch.setenv("CORS_ORIGINS", "http://a.test, http://b.test")
+    monkeypatch.setenv("DATABASE_URL", "")
+    s = Settings()
+    assert s.cors_origins == ["http://a.test", "http://b.test"]
+    assert s.database_url.startswith("sqlite:///")

@@ -13,7 +13,13 @@ from app.api.serializers import run_out
 from app.core.db import session_factory
 from app.core.security import CurrentUser, DbSession, audit, get_owned_project
 from app.models import AnalysisRun, User
-from app.schemas.analysis import ChangeParams, FloodParams, NdviParams, TerrainParams, VectorParams
+from app.schemas.analysis import (
+    ChangeParams,
+    FloodParams,
+    NdviParams,
+    TerrainParams,
+    VectorParams,
+)
 from app.schemas.api import Page, RunOut
 from app.services.analysis import runner
 from app.services.geospatial.vector import GeoToolError
