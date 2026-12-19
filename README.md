@@ -4,7 +4,7 @@
 satellite analyses, and a natural-language assistant orchestrated with LangGraph.
 
 > The LLM **orchestrates** tasks, picks the tools and explains the results. Areas, distances, indices and
-> scores are computed by **deterministic GIS code** (GeoPandas, Shapely, Rasterio, PyProj) and are never
+> scores are computed by **deterministic GIS code** (GeoPandas, Shapely, Rasterio, PyProj) and are never.
 > made up by the model.
 
 Demo territory: **Sfax, Tunisia**, with a **clearly labelled synthetic** dataset and a **real Sentinel-2**
