@@ -1,134 +1,147 @@
 # GeoAgent AI
 
-**Plateforme web d'intelligence territoriale multi-agents** : carte interactive, analyses géospatiales et
-satellitaires reproductibles, et un assistant en langage naturel orchestré par LangGraph.
+**A multi-agent territorial intelligence web platform**: an interactive map, reproducible geospatial and
+satellite analyses, and a natural-language assistant orchestrated with LangGraph.
 
-> Le LLM **orchestre** les tâches, choisit les outils et explique. Les surfaces, distances, indices et
-> scores sont calculés par du **code SIG déterministe** (GeoPandas, Shapely, Rasterio, PyProj) — jamais
-> inventés par le modèle.
+> The LLM **orchestrates** tasks, picks the tools and explains the results. Areas, distances, indices and
+> scores are computed by **deterministic GIS code** (GeoPandas, Shapely, Rasterio, PyProj) and are never
+> made up by the model.
 
-Territoire de démonstration : **Tunisie / Sfax**, avec un jeu de données **synthétique clairement étiqueté**
-et une intégration **Sentinel-2 réelle** (catalogue STAC ouvert, sans clé).
+Demo territory: **Sfax, Tunisia**, with a **clearly labelled synthetic** dataset and a **real Sentinel-2**
+integration (open STAC catalogue, no API key required).
 
-![Assistant et susceptibilité aux inondations](docs/screenshots/assistant-inondation.jpg)
+🇫🇷 Version française : [README.fr.md](README.fr.md)
 
-| Sélection par distance via l'assistant | NDVI réel Sentinel-2 (Sfax, 22/11/2026) |
+![Assistant and flood susceptibility](docs/screenshots/assistant-inondation.jpg)
+
+## Screenshots
+
+| Selection by distance through the assistant | Real Sentinel-2 NDVI (Sfax, 2026-11-22) |
 |---|---|
-| ![](docs/screenshots/assistant-distance.jpg) | ![](docs/screenshots/ndvi-sentinel2-reel.jpg) |
-| **Détection de changements potentiels** | **Tableau de bord** |
-| ![](docs/screenshots/detection-changements.jpg) | ![](docs/screenshots/dashboard.jpg) |
+| ![Selection by distance](docs/screenshots/assistant-distance.jpg) | ![Sentinel-2 NDVI](docs/screenshots/ndvi-sentinel2-reel.jpg) |
+| **Potential change detection** | **Flood susceptibility map** |
+| ![Change detection](docs/screenshots/detection-changements.jpg) | ![Flood susceptibility](docs/screenshots/risque-inondation.jpg) |
+| **Dashboard** | **Sign-in page** |
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Sign-in](docs/screenshots/login.jpg) |
 
-Rapport PDF d'exemple : [docs/exemple-rapport-inondation.pdf](docs/exemple-rapport-inondation.pdf).
+Sample PDF report: [docs/exemple-rapport-inondation.pdf](docs/exemple-rapport-inondation.pdf).
 
 ---
 
-## Fonctionnalités
+## Features
 
-| Module | Contenu |
+| Module | What it does |
 |---|---|
-| **Carte** (Leaflet + Geoman) | Fonds OSM/CARTO avec attribution, échelle, coordonnées du curseur, recherche de lieux (Nominatim) ou « lat, lon », dessin/édition/suppression d'une zone (rectangle, polygone), import/export de la zone en GeoJSON, couches activables et réordonnables, légendes, popups d'attributs (rendus sans HTML) |
-| **Projets & données** | Projets avec zone d'étude, CRS, couches, analyses, rapports et historique. Import **GeoJSON, GeoPackage, Shapefile ZIP, GeoTIFF** avec **aperçu avant validation** ; export GeoJSON / GeoPackage / GeoTIFF |
-| **Analyses vectorielles** | Surface/périmètre, distance, buffer, intersection/union/différence, comptage et densité/km², découpage, sélection « à moins de N m », validation/réparation contrôlée des géométries — toujours dans le **CRS UTM local** |
-| **Raster & terrain** | Lecture, découpage, reprojection, statistiques, pente (°), classification par seuils configurables |
-| **Satellite** | Recherche Sentinel-2 L2A (date, nuages, tuile), import **fenêtré** des bandes rouge/PIR sur la zone, **NDVI** (NoData, division par zéro, échelle/offset L2A) |
-| **Changements** | Deux périodes, alignement spatial, ré-échantillonnage contrôlé, différence, classes « diminution / stable / augmentation **potentielle** », surfaces |
-| **Inondation** | Susceptibilité **indicative** multicritère (altitude, pente, distance aux cours d'eau), pondérations documentées et modifiables, refus explicite sans MNT, facteurs contributifs, limites, avertissement obligatoire |
-| **Assistant GeoAgent** | Graphe LangGraph : orchestrateur → agent données → agents Map/Satellite/Risk/Report → planning → synthèse vérifiée ; clarification si ambigu ; étapes, sources, hypothèses, avertissements et données manquantes affichés |
-| **Rapports PDF** | Projet, zone, période, question, résumé, sources et dates, méthode et paramètres, carte et légende, indicateurs, interprétation, limites, recommandations, versions |
-| **Suivi des traitements** | Identifiant, statut (`queued/running/succeeded/failed/cancelled`), étapes, progression, timeout, **annulation**, paramètres et version d'algorithme, SSE |
-| **Administration** | Utilisateurs (rôles, activation), état des services et limites, journal d'audit |
+| **Map** (Leaflet + Geoman) | OSM/CARTO basemaps with attribution, scale bar, cursor coordinates, place search (Nominatim) or "lat, lon", draw/edit/delete a study area (rectangle, polygon), GeoJSON import/export of the area, toggleable and reorderable layers, legends, attribute popups (rendered without HTML) |
+| **Projects & data** | Projects with a study area, CRS, layers, analyses, reports and history. Import **GeoJSON, GeoPackage, zipped Shapefile, GeoTIFF** with a **preview before validation**; export to GeoJSON / GeoPackage / GeoTIFF |
+| **Vector analysis** | Area/perimeter, distance, buffer, intersection/union/difference, counts and density per km², clipping, "within N m" selection, controlled geometry validation/repair, always in the **local UTM CRS** |
+| **Raster & terrain** | Read, clip, reproject, statistics, slope (°), classification with configurable thresholds |
+| **Satellite** | Sentinel-2 L2A search (date, cloud cover, tile), **windowed** import of the red/NIR bands over the area, **NDVI** (NoData, division by zero, L2A scale/offset) |
+| **Change detection** | Two periods, spatial alignment, controlled resampling, difference, "decrease / stable / increase" **potential** classes, areas |
+| **Flood** | **Indicative** multi-criteria susceptibility (elevation, slope, distance to watercourses), documented and editable weights, explicit refusal without a DEM, contributing factors, limitations, mandatory disclaimer |
+| **GeoAgent assistant** | LangGraph graph: orchestrator → data agent → Map/Satellite/Risk/Report agents → planning → verified synthesis; asks for clarification when the request is ambiguous; shows steps, sources, assumptions, warnings and missing data |
+| **PDF reports** | Project, area, period, question, summary, sources and dates, method and parameters, map and legend, indicators, interpretation, limitations, recommendations, versions |
+| **Job tracking** | ID, status (`queued/running/succeeded/failed/cancelled`), steps, progress, timeout, **cancellation**, parameters and algorithm version, SSE |
+| **Administration** | Users (roles, activation), service health and limits, audit log |
 
 ## Architecture
 
 ```text
 Angular 21 (standalone, signals, Leaflet) ──/api/v1──▶ FastAPI
-                                                      ├─ Auth JWT + bcrypt, contrôle d'accès serveur
-                                                      ├─ Projets / Couches / Rapports
-                                                      ├─ Services SIG déterministes (vector, raster, satellite, flood)
-                                                      ├─ Exécution suivie (pool borné, timeout, annulation)
-                                                      └─ LangGraph : orchestrator → data_agent → executor → planning → synthesis
-                                                              └─ outils typés (Pydantic) → services SIG
-                      PostgreSQL + PostGIS (GiST) │ stockage fichiers hors public │ LLM compatible OpenAI (Ollama)
+                                                      ├─ JWT auth + bcrypt, server-side access control
+                                                      ├─ Projects / Layers / Reports
+                                                      ├─ Deterministic GIS services (vector, raster, satellite, flood)
+                                                      ├─ Tracked execution (bounded pool, timeout, cancellation)
+                                                      └─ LangGraph: orchestrator → data_agent → executor → planning → synthesis
+                                                              └─ typed tools (Pydantic) → GIS services
+                      PostgreSQL + PostGIS (GiST) │ file storage outside public dir │ OpenAI-compatible LLM (Ollama)
 ```
 
-Détails : [docs/architecture.md](docs/architecture.md) · API : [docs/api.md](docs/api.md) ·
-données : [docs/data-sources.md](docs/data-sources.md) · méthode inondation :
-[docs/methods/flood-susceptibility.md](docs/methods/flood-susceptibility.md) · décisions : [docs/decisions/](docs/decisions/).
+More details (in French): [architecture](docs/architecture.md) · [API](docs/api.md) ·
+[data sources](docs/data-sources.md) · [flood method](docs/methods/flood-susceptibility.md) ·
+[decision records](docs/decisions/).
 
-## Démarrage rapide
+## Tech stack
 
-### Option A — Docker Compose (PostGIS)
+- **Frontend**: Angular 21 (standalone components, signals), Leaflet, Leaflet-Geoman
+- **Backend**: Python 3.11+, FastAPI, SQLAlchemy + Alembic, Pydantic
+- **GIS**: GeoPandas, Shapely, Rasterio, PyProj, pyogrio (GDAL/PROJ ship with the wheels)
+- **Agents**: LangGraph, any OpenAI-compatible `/chat/completions` API (Ollama, vLLM, LM Studio…)
+- **Database**: PostgreSQL + PostGIS (Docker) or SQLite (local development)
+
+## Quick start
+
+### Option A: Docker Compose (PostGIS)
 
 ```bash
-cp .env.example .env        # renseigner POSTGRES_PASSWORD et JWT_SECRET
+cp .env.example .env        # set POSTGRES_PASSWORD and JWT_SECRET
 docker compose up --build
 ```
 
-- Application : http://localhost:8080 · API : http://localhost:8000/api/v1/docs
-- L'assistant utilise Ollama sur l'hôte (`host.docker.internal:11434`) ; sans Ollama il passe en mode règles.
+- App: http://localhost:8080 · API docs: http://localhost:8000/api/v1/docs
+- The assistant uses Ollama on the host (`host.docker.internal:11434`); without Ollama it falls back to rule-based mode.
 
-### Option B — Local sans Docker (SQLite, développement)
+### Option B: Local, without Docker (SQLite, development)
 
-Prérequis : Python 3.11+, Node 20+ (testé avec Python 3.12, Node 22, Angular 21). Les roues
-`rasterio`, `pyogrio` et `pyproj` embarquent GDAL/PROJ : aucune installation système n'est nécessaire.
+Requirements: Python 3.11+, Node 20+ (tested with Python 3.12, Node 22, Angular 21). The `rasterio`,
+`pyogrio` and `pyproj` wheels bundle GDAL/PROJ, so no system install is needed.
 
 ```bash
-cp .env.example .env                       # JWT_SECRET ; DATABASE_URL vide => SQLite data/geoagent.db
+cp .env.example .env                       # JWT_SECRET; empty DATABASE_URL => SQLite data/geoagent.db
 cd backend
-python -m venv .venv && .venv/Scripts/activate      # Linux/macOS : source .venv/bin/activate
+python -m venv .venv && .venv/Scripts/activate      # Linux/macOS: source .venv/bin/activate
 pip install -r requirements-dev.txt
-python -m scripts.generate_demo_data       # (déjà versionné) régénère data/samples
-uvicorn app.main:app --port 8002           # migrations Alembic appliquées au démarrage
+python -m scripts.generate_demo_data       # (already committed) regenerates data/samples
+uvicorn app.main:app --port 8002           # Alembic migrations run at startup
 
 cd ../frontend
 npm install
 API_URL=http://localhost:8002 npm start    # http://localhost:4200
 ```
 
-Puis : créer un compte → **Charger le projet de démonstration** → Map Explorer.
+Then: create an account → **Load the demo project** → Map Explorer.
 
-### LLM (facultatif)
+### LLM (optional)
 
-Toute API `/chat/completions` compatible OpenAI (Ollama, vLLM, LM Studio…) :
+Any OpenAI-compatible `/chat/completions` API (Ollama, vLLM, LM Studio…):
 
 ```env
 LLM_PROVIDER=ollama
 LLM_BASE_URL=http://localhost:11434/v1
 LLM_MODEL=qwen2.5:7b
-LLM_PLANNING_MODE=fallback   # règles d'abord, LLM pour les demandes non reconnues ; "always" = LLM systématique
-LLM_EXPLAIN=false            # true : reformulation par le LLM, rejetée si elle contient un chiffre non calculé
+LLM_PLANNING_MODE=fallback   # rules first, LLM for unrecognised requests; "always" = always use the LLM
+LLM_EXPLAIN=false            # true: LLM rewording, rejected if it contains a number that was not computed
 ```
 
-`LLM_PROVIDER=none` : mode sans LLM (analyseur d'intentions FR/EN), utile pour tester les outils.
+`LLM_PROVIDER=none` runs without an LLM (FR/EN intent parser), which is handy for testing the tools.
 
 ## Tests
 
 ```bash
-cd backend && pytest            # 60 tests : outils SIG, raster, import, API, permissions, LangGraph (LLM simulé), E2E
+cd backend && pytest            # 60 tests: GIS tools, raster, import, API, permissions, LangGraph (mocked LLM), E2E
 cd backend && ruff check .
-cd frontend && npx ng test --watch=false   # 20 tests : services, intercepteur, formulaires, import, états, chat
+cd frontend && npx ng test --watch=false   # 20 tests: services, interceptor, forms, import, states, chat
 ```
 
-Les tests n'utilisent ni Internet ni service payant (source satellite et géocodage désactivés, LLM simulé).
+The tests use no Internet access and no paid service (satellite source and geocoding disabled, LLM mocked).
 
-## Sécurité (résumé)
+## Security (summary)
 
-bcrypt (12 tours) · JWT expirant + renouvellement · contrôle d'appartenance sur chaque ressource (404 sans fuite
-d'existence) · rôles côté serveur · validation Pydantic stricte · CORS restreint · secrets en `.env`
-(jamais versionné) · limite de taille et de fréquence (connexion) · signature réelle des fichiers · anti ZIP Slip
-et bombes ZIP · noms de fichiers générés côté serveur · stockage hors répertoire public · ORM paramétré · audit ·
-suppression des fichiers d'un projet supprimé · aucun outil agentique ne peut exécuter de commande · le texte
-utilisateur et les fichiers importés sont des **données**, jamais des instructions.
+bcrypt (12 rounds) · expiring JWT + refresh · ownership check on every resource (404 without leaking
+existence) · server-side roles · strict Pydantic validation · restricted CORS · secrets in `.env` (never
+committed) · size and rate limits (login) · real file-signature checks · ZIP Slip and ZIP bomb protection ·
+server-generated file names · storage outside the public directory · parameterised ORM · audit log · a
+deleted project's files are removed · no agent tool can run a command · user text and imported files are
+treated as **data**, never as instructions.
 
-## Limites connues
+## Known limitations
 
-- Données de démonstration **synthétiques** : elles ne décrivent pas le terrain réel de Sfax.
-- Susceptibilité aux inondations **indicative** : pas de modèle hydrologique, pondérations non calibrées.
-- NDVI sans masque de nuages SCL (avertissement affiché) ; la recherche filtre déjà par couverture nuageuse.
-- Exécution des traitements dans un pool de threads d'une instance ; une file (Redis/RQ) est prévue pour le multi-instance.
-- Jeton stocké en `localStorage` (choix de simplicité, voir ADR-003).
+- The demo data is **synthetic**: it does not describe the real terrain of Sfax.
+- Flood susceptibility is **indicative**: there is no hydrological model and the weights are not calibrated.
+- NDVI has no SCL cloud mask (a warning is shown); the search already filters by cloud cover.
+- Jobs run in a thread pool inside a single instance; a queue (Redis/RQ) is planned for multi-instance setups.
+- The token is stored in `localStorage` (a simplicity trade-off, see ADR-003).
 
-## Licence et attributions
+## License
 
-Code : MIT. Fonds de carte © OpenStreetMap contributors, © CARTO. Données Sentinel-2 : Copernicus (licence ouverte).
-Géocodage : Nominatim (OSM). Jeu de démonstration : synthétique, CC0.
+[MIT](LICENSE) © 2026 Ayoub Kochtben
