@@ -10,7 +10,6 @@ satellite analyses, and a natural-language assistant orchestrated with LangGraph
 Demo territory: **Sfax, Tunisia**, with a **clearly labelled synthetic** dataset and a **real Sentinel-2**
 integration (open STAC catalogue, no API key required).
 
-🇫🇷 Version française : [README.fr.md](README.fr.md)
 
 ![Assistant and flood susceptibility](docs/screenshots/assistant-inondation.jpg)
 
