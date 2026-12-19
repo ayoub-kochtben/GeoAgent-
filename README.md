@@ -133,14 +133,4 @@ server-generated file names · storage outside the public directory · parameter
 deleted project's files are removed · no agent tool can run a command · user text and imported files are
 treated as **data**, never as instructions.
 
-## Known limitations
 
-- The demo data is **synthetic**: it does not describe the real terrain of Sfax.
-- Flood susceptibility is **indicative**: there is no hydrological model and the weights are not calibrated.
-- NDVI has no SCL cloud mask (a warning is shown); the search already filters by cloud cover.
-- Jobs run in a thread pool inside a single instance; a queue (Redis/RQ) is planned for multi-instance setups.
-- The token is stored in `localStorage` (a simplicity trade-off, see ADR-003).
-
-## License
-
-[MIT](LICENSE) © 2026 Ayoub Kochtben
